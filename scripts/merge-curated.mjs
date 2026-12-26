@@ -107,6 +107,8 @@ const LAW_BY_ACT = {
   166402: "resheniya-drugi",
   166179: "resheniya-drugi",
   166180: "resheniya-drugi",
+  // Законът е преименуван („… и изразяването на сигурност по устойчивостта“) — същият закон:
+  167626: "zakon-za-nezavisimiya-finansov-odit",
 };
 
 const byName = Object.fromEntries(laws.map((l) => [l.name.toLowerCase(), l]));
