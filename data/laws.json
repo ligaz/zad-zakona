@@ -70,13 +70,15 @@
   },
   {
     "id": "zakon-chuzhdentsi",
-    "name": "Закон за чужденците",
+    "name": "Закон за чужденците в Република България",
     "short": "ЗЧРБ",
     "code": "ЗЧРБ",
     "description": "Визи, пребиваване, убежище. Ключов след влизането в Шенген и войната в Украйна.",
     "firstAdopted": "2021",
     "category": "Миграция",
     "amendments": [
+      "act-167465",
+      "act-166119",
       "zchr-39-2024",
       "zchr-67-2023",
       "zchr-21-2021"
@@ -110,6 +112,11 @@
     "firstAdopted": "2014",
     "category": "Външна политика",
     "amendments": [
+      "act-167684",
+      "act-167647",
+      "act-167104",
+      "act-167565",
+      "act-167575",
       "act-167517",
       "act-167573",
       "act-167549",
@@ -358,6 +365,7 @@
     "firstAdopted": "2021",
     "category": "Бюджет",
     "amendments": [
+      "act-167644",
       "act-167155",
       "act-166101",
       "act-165233",
@@ -390,6 +398,7 @@
     "firstAdopted": "2022",
     "category": "Финанси",
     "amendments": [
+      "act-167629",
       "act-166879",
       "act-165175",
       "act-164441",
@@ -463,6 +472,7 @@
     "firstAdopted": "2022",
     "category": "Енергетика",
     "amendments": [
+      "act-167181",
       "act-167196",
       "act-166152",
       "act-166011",
@@ -479,6 +489,7 @@
     "firstAdopted": "2021",
     "category": "Финанси",
     "amendments": [
+      "act-167624",
       "act-166708",
       "act-165171",
       "act-164438",
@@ -581,6 +592,7 @@
     "firstAdopted": "2022",
     "category": "Финанси",
     "amendments": [
+      "act-167628",
       "act-167564",
       "act-165227",
       "act-164437",
@@ -766,6 +778,7 @@
     "firstAdopted": "2021",
     "category": "Бюджет",
     "amendments": [
+      "act-167642",
       "act-167156",
       "act-166102",
       "act-165463",
@@ -953,6 +966,7 @@
     "firstAdopted": "2022",
     "category": "Икономика",
     "amendments": [
+      "act-167648",
       "act-165518",
       "act-164277"
     ]
@@ -966,6 +980,7 @@
     "firstAdopted": "2021",
     "category": "Бюджет",
     "amendments": [
+      "act-167645",
       "act-167157",
       "act-166646",
       "act-166517",
@@ -1076,6 +1091,7 @@
     "firstAdopted": "2021",
     "category": "Околна среда",
     "amendments": [
+      "act-167166",
       "act-166341",
       "act-163502"
     ]
@@ -1302,6 +1318,7 @@
     "firstAdopted": "2023",
     "category": "Финанси",
     "amendments": [
+      "act-167625",
       "act-165958",
       "act-165592",
       "act-165170"
@@ -1773,6 +1790,7 @@
     "firstAdopted": "2022",
     "category": "Финанси",
     "amendments": [
+      "act-167548",
       "act-166715",
       "act-166083",
       "act-164136"
@@ -1912,6 +1930,7 @@
     "firstAdopted": "2022",
     "category": "Финанси",
     "amendments": [
+      "act-167627",
       "act-165173",
       "act-164435"
     ]
@@ -1998,6 +2017,7 @@
     "firstAdopted": "2024",
     "category": "Сигурност",
     "amendments": [
+      "act-167206",
       "act-165162"
     ]
   },
@@ -2010,6 +2030,7 @@
     "firstAdopted": "2023",
     "category": "Финанси",
     "amendments": [
+      "act-167623",
       "act-165771",
       "act-165176"
     ]
@@ -2023,6 +2044,7 @@
     "firstAdopted": "2024",
     "category": "Здраве",
     "amendments": [
+      "act-167580",
       "act-165351"
     ]
   },
@@ -2035,6 +2057,7 @@
     "firstAdopted": "2024",
     "category": "Финанси",
     "amendments": [
+      "act-167626",
       "act-165596"
     ]
   },
@@ -2073,18 +2096,6 @@
     "category": "Здраве",
     "amendments": [
       "act-165848"
-    ]
-  },
-  {
-    "id": "zakon-za-chuzhdentsite-v-republika-balgariya",
-    "name": "Закон за чужденците в Република България",
-    "short": "чужденците в Република България",
-    "code": "ЧРБ",
-    "description": "Всички изменения на Закон за чужденците в Република България — какво се промени, кой гласува и кой управляваше.",
-    "firstAdopted": "2025",
-    "category": "Миграция",
-    "amendments": [
-      "act-166119"
     ]
   },
   {
@@ -3084,6 +3095,18 @@
     "firstAdopted": "2021",
     "category": "Избори и власт",
     "amendments": [
+      "act-167690",
+      "act-167653",
+      "act-167654",
+      "act-167655",
+      "act-167656",
+      "act-167657",
+      "act-167658",
+      "act-167659",
+      "act-167660",
+      "act-167661",
+      "act-167662",
+      "act-167663",
       "act-167497",
       "act-167212",
       "act-167162",
@@ -3283,6 +3306,8 @@
     "firstAdopted": "2020",
     "category": "Избори и власт",
     "amendments": [
+      "act-167685",
+      "act-167670",
       "act-166894",
       "act-166754",
       "act-166576",
@@ -3399,8 +3424,12 @@
     "firstAdopted": "2013",
     "category": "Избори и власт",
     "amendments": [
+      "act-167640",
+      "act-167641",
+      "act-167646",
       "act-167083",
       "act-167587",
+      "act-167511",
       "act-167187",
       "act-167524",
       "act-167525",

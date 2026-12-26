@@ -68,6 +68,16 @@ const groupOf = (title) => {
   return FALLBACK[0];
 };
 
+// Ръчни изключения, когато regex-ът по заглавие праща решението в грешна група.
+const GROUP_BY_ACT = {
+  167685: "resheniya-strategii", // позиция пред Европейската комисия (не е парламентарна комисия)
+  // Избор на членове на ВСС („избор за член“ не се хваща от „членове“):
+  ...Object.fromEntries(
+    [167653, 167654, 167655, 167656, 167657, 167658, 167659, 167660, 167661, 167662, 167663]
+      .map((id) => [id, "resheniya-organi"])
+  ),
+};
+
 const haveAmend = new Set(amendments.map((a) => a.id));
 let n = 0;
 for (const o of curated) {
@@ -76,7 +86,7 @@ for (const o of curated) {
   const aid = `act-${o.actId}`;
   if (haveAmend.has(aid)) continue;
   const title = x.final || x.title || "";
-  const lawId = groupOf(title);
+  const lawId = GROUP_BY_ACT[o.actId] ?? groupOf(title);
   const dv = x.dv_iss && x.dv_year ? `ДВ, бр. ${x.dv_iss}/${x.dv_year}` : (o.dv ? `ДВ, бр. ${o.dv}` : "");
   // dec-dates[actId]: ISO string (стар формат) ИЛИ { date, dateDV? } (като act-dates в merge-curated)
   const raw = dates[String(o.actId)];
