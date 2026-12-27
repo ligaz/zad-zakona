@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const law = laws.find((l) => l.id === id);
   if (!law) return {};
   const title = `${law.name} — пълен текст с промените`;
-  const description = `Действащият текст на ${law.name} с оцветени разпоредби, променени с гласуваните изменения.`;
+  const description = `Действащият текст на „${law.name}“ с оцветени разпоредби, променени с гласуваните изменения.`;
   return {
     title,
     description,
