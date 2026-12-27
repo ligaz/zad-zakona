@@ -74,6 +74,18 @@ const NOMINATIVE = {
   "конституцията на република българия": "Конституция на Република България",
 };
 
+// „Закон за …“ → „Закона за …“, „Семеен кодекс“ → „Семейния кодекс“ (за „изменения на …“)
+function definite(name) {
+  const [first, ...rest] = name.split(" ");
+  let f = first;
+  if (/^(Закон|Кодекс)$/.test(first)) f = first + "а";
+  else if (first === "Конституция") f = "Конституцията";
+  else if (first === "Семеен") f = "Семейния";
+  else if (/ен$/.test(first)) f = first.replace(/ен$/, "ния");
+  else if (/ски$/.test(first)) f = first + "я";
+  return [f, ...rest].join(" ");
+}
+
 // родителски закон от заглавието → именителен падеж, без години
 function parentLaw(title) {
   // заглавията от parliament.bg идват с двойни интервали и латинско „e“ в кирилски думи
@@ -200,7 +212,7 @@ for (const o of merged) {
           id: lawId, name: pname,
           short: pname.replace(/^Закон за /, "").slice(0, 40),
           code: codeOf(pname),
-          description: `Всички изменения на ${pname} — какво се промени, кой гласува и кой управляваше.`,
+          description: `Всички изменения на ${definite(pname)} — какво се промени, кой гласува и кой управляваше.`,
           firstAdopted: (dateOf(o.actId) || "2021").slice(0, 4),
           category: catOf(pname),
           amendments: [],
