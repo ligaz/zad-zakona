@@ -24,6 +24,7 @@ app/
   sitemap.ts / robots.ts   Генерират се при build
   zakoni/page.tsx          Списък закони (client, лек bundle)
   zakoni/[id]/page.tsx     Закон + timeline на измененията
+  zakoni/[id]/tekst/       Пълен текст с оцветени промени (23 закона — виж data/texts/)
   aktove/page.tsx          Индекс на актовете (client, лек bundle)
   promeni/[id]/page.tsx    Детайл на изменение/решение
   metodologiya/page.tsx    Как работим
@@ -44,6 +45,7 @@ data/
   amendments.json          1542 курирани детайла (verified, shortTitle, summary, changes, votes)
   acts-index.json          3879 записа от parliament.bg API (+detailId/card полета за картите)
   assemblies.json          НС 40–52: управляващи, премиер, президент
+  texts/<lawId>.json       Пълен текст на закон (Министерство на правосъдието)
 docs/
   ui-components.md         Задължителни правила за UI компоненти
   data-pipeline.md         Извличане и сверка на данни

@@ -81,7 +81,7 @@ export interface Law {
   short: string;
   code: string; // "ИК"
   description: string;
-  firstAdopted: string; // година
+  firstAdopted: string; // година на най-старото следено изменение (не на приемане на закона)
   category: string;
   amendments: string[]; // ids, подредени нови -> стари
 }

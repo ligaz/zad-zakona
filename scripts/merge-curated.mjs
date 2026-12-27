@@ -48,7 +48,7 @@ const CATS = [
   [/движение|пътища|шофьор|автомобил|катастроф/i, "Транспорт"],
   [/избор|гласуване|парти/i, "Избори и власт"],
   [/чужден|миграц|убежище|виз/i, "Миграция"],
-  [/данък|бюджет|финанси|осигуровки|банки|сметн/i, "Финанси"],
+  [/данък|бюджет|финанси|фискал|осигуровки|банки|сметн/i, "Финанси"],
   [/образование|училищ|студент|наук/i, "Образование"],
   [/околна среда|отпадъц|еколог|води|гори|природ/i, "Околна среда"],
   [/енерг|електрич|топло|газ/i, "Енергетика"],
@@ -111,6 +111,11 @@ const LAW_BY_ACT = {
   167626: "zakon-za-nezavisimiya-finansov-odit",
 };
 
+// Преименувани закони: ЗИД-ът носи старото име, а законът занапред е с новото.
+const NAME_BY_ACT = {
+  167612: "Закон за Фискален съвет", // „и автоматични корективни механизми“ отпада (ДВ 112/2026, § 1)
+};
+
 const byName = Object.fromEntries(laws.map((l) => [l.name.toLowerCase(), l]));
 for (const l of laws) usedSlugs.add(l.id);
 const usedCodes = new Set(laws.map((l) => l.code));
@@ -170,7 +175,7 @@ for (const o of merged) {
   } else if (overrideLaw && laws.some((l) => l.id === overrideLaw)) {
     lawId = overrideLaw;
   } else {
-    const pname = parentLaw(title);
+    const pname = NAME_BY_ACT[o.actId] ?? parentLaw(title);
     const aliasHit = (pname && ALIAS[pname.toLowerCase()]) || null;
     const hit = aliasHit
       ? laws.find((l) => l.id === aliasHit)

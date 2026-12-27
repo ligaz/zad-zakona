@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { amendments, laws } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
+import { lawIdsWithText } from "@/lib/law-text";
 
 export const dynamic = "force-static";
 
@@ -18,6 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  }
+  for (const id of lawIdsWithText) {
+    pages.push({
+      url: `${SITE_URL}/zakoni/${id}/tekst`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
     });
   }
   for (const a of amendments) {

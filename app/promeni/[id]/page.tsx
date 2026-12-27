@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { ContextBadge } from "@/components/Viz";
 import { LegislativePath } from "@/components/LegislativePath";
 import { ParliamentChart } from "@/components/ParliamentChart";
+import { loadLawText } from "@/lib/law-text";
 
 export function generateStaticParams() {
   return amendments.map((a) => ({ id: a.id }));
@@ -107,6 +108,19 @@ export default async function AmendmentPage({ params }: { params: Promise<{ id: 
         ))}
       </div>
 
+      {(() => {
+        const first = loadLawText(law.id)?.tracked.find((t) => t.id === a.id)?.blocks[0];
+        return first ? (
+        <div className="mt-3">
+          <Link
+            href={`/zakoni/${law.id}/tekst#${first.id}`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-accent px-3 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-white dark:border-accentlight dark:text-accentlight dark:hover:bg-accentlight dark:hover:text-zinc-900"
+          >
+            📜 Виж промените в пълния текст на закона →
+          </Link>
+        </div>
+        ) : null;
+      })()}
       {a.sources && (a.sources.dv || a.sources.bill || (a.sources.news ?? []).length > 0) && (
         <div className="mt-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-4 py-3 text-xs text-zinc-600 dark:text-zinc-400">
           <p className="font-bold text-zinc-800 dark:text-zinc-100">Източници</p>
