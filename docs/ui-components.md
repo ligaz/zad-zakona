@@ -11,9 +11,12 @@
 | `PageHeader` | `components/Viz.tsx` | Заглавна секция на списъчните страници (еднакъв eyebrow/H1/описание/отстояния) |
 | `ActCard` | `components/Viz.tsx` | Картички с актове (начална, /aktove) |
 | `VoteBar`, `ContextBadge`, `PartyBreakdown` | `components/Viz.tsx` | Гласувания и контекст |
+| `AmendmentCard` | `components/Viz.tsx` | Карта на изменение: времевата линия в /zakoni/[id] + hover каре в /zakoni/[id]/tekst |
 | `LegislativePath` | `components/LegislativePath.tsx` | Пътят на акта |
 | `ParliamentChart` | `components/ParliamentChart.tsx` | Зала (геометрията е фиксирана — виж `docs/parliament-chart.md`) |
 | `CoalitionDots` | `components/CoalitionDots.tsx` | Точки на коалицията (цветове от `lib/parties.ts`) |
+| `LawToc` | `components/LawToc.tsx` | Съдържание на закон: лява sticky колона на lg+, разгъваем блок на мобилно (без JS) |
+| `CardPopover` | `components/CardPopover.tsx` | Каре с `AmendmentCard` при hover/фокус на бадж с `data-card` (картите — по една на изменение) |
 
 ## Правила
 
@@ -42,3 +45,12 @@
 - `docs/data-pipeline.md` — извличане и сверка на данни.
 - `docs/parliament-chart.md` — спецификация на залата (фиксирана геометрия).
 - Този файл — споделени UI компоненти.
+
+## Пълен текст на закон (изключение от правилата горе)
+
+`/zakoni/[id]/tekst` рендерира ~14–18 000 елемента. Текстът и съдържанието се
+генерират като **готов HTML низ** (`lib/law-text-html.ts`, `dangerouslySetInnerHTML`),
+не като React елементи: иначе се хидратират и дублират в RSC payload-а (dev режимът
+блокираше браузъра, production страницата беше 4–5 MB). Стиловете там са кратки
+класове `lt-*` / `toc-*` в `app/globals.css` (`@apply`, с `dark:` двойници).
+`react-dom/server` (renderToStaticMarkup) е забранен от Next в server components.

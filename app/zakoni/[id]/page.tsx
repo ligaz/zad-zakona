@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { amendmentById, assemblies, assemblyById, laws } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
-import { ContextBadge, VoteBar } from "@/components/Viz";
-import { pathSummary } from "@/components/LegislativePath";
+import { AmendmentCard } from "@/components/Viz";
 import { CoalitionDots } from "@/components/CoalitionDots";
+import { hasLawText, loadLawText } from "@/lib/law-text";
 
 export function generateStaticParams() {
   return laws.map((l) => ({ id: l.id }));
@@ -44,6 +44,8 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const law = laws.find((l) => l.id === id);
   if (!law) notFound();
+  // firstAdopted е годината на най-старото СЛЕДЕНО изменение; истинската година знаем само от пълния текст
+  const published = loadLawText(law.id)?.original?.dv.match(/\d{4}$/)?.[0];
   const items = law.amendments
     .map((aid) => amendmentById(aid)!)
     .filter(Boolean)
@@ -70,7 +72,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
         <Link href="/zakoni" className="hover:underline">Закони</Link>
       </p>
       <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
-        {law.category} · Първо приет {law.firstAdopted} г.
+        {law.category} · {published ? `Обнародване: ${published} г.` : `Следим от ${law.firstAdopted} г.`}
       </p>
       <h1 className="mt-1 break-words text-3xl font-black tracking-tight sm:text-4xl">{law.name}</h1>
       <p className="mt-2 max-w-2xl text-zinc-600 dark:text-zinc-400">{law.description}</p>
@@ -79,6 +81,14 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
         най-ново: {bg(items[0].dateAdopted)} ·
         <span className="font-medium text-emerald-700 dark:text-emerald-400"> ✓ {items.filter((x) => x.verified).length} сверени с ДВ</span>
       </p>
+      {hasLawText(law.id) && (
+        <Link
+          href={`/zakoni/${law.id}/tekst`}
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent px-4 py-1.5 text-sm font-semibold text-accent hover:bg-accent hover:text-white dark:border-accentlight dark:text-accentlight dark:hover:bg-accentlight dark:hover:text-zinc-900"
+        >
+          📜 Пълен текст на закона с оцветените промени →
+        </Link>
+      )}
 
       {/* TIMELINE */}
       <div className="relative mt-8 space-y-0 border-l-2 border-zinc-200 dark:border-zinc-700 pl-0">
@@ -92,48 +102,7 @@ export default async function LawPage({ params }: { params: Promise<{ id: string
               <div className="text-xs font-semibold uppercase tracking-wide text-zinc-400 dark:text-zinc-500 dark:text-zinc-400">
                 {new Date(a.dateAdopted + "T00:00:00").getFullYear()} · {a.dv}
               </div>
-              <Link
-                href={`/promeni/${a.id}`}
-                className="mt-1 block rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 transition hover:border-accent hover:shadow-sm sm:p-5"
-              >
-                <h2 className="break-words text-lg font-bold leading-snug">{a.shortTitle}</h2>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{a.summary}</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <ContextBadge assembly={asm} />
-                  <span className="inline-flex items-center rounded-full bg-zinc-100 dark:bg-zinc-700 px-2.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300">
-                    Вносител: {a.vnositel}
-                  </span>
-                </div>
-                <div className="mt-3 max-w-lg">
-                  {a.votes ? (
-                    <VoteBar votes={a.votes} compact />
-                  ) : (
-                    <p className="text-xs text-zinc-400 dark:text-zinc-500 dark:text-zinc-400">Гласуването се добавя.</p>
-                  )}
-                </div>
-                <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500 dark:text-zinc-400">
-                  {(a.changedMembers ?? []).length > 0
-                    ? `${a.changedMembers!.length} засегнати члена`
-                    : `${a.changes.length} променени члена`}
-                  {a.votes ? ` · ${a.votes.za} за / ${a.votes.protiv} против` : ""}
-                  {" →"}
-                </p>
-                {(() => {
-                  const s = pathSummary(a);
-                  return (
-                    <p className="mt-1.5 text-xs">
-                      <span className="rounded-full bg-zinc-100 dark:bg-zinc-700 px-2 py-0.5 font-medium text-zinc-600 dark:text-zinc-300">
-                        ⏱ {s.days !== null ? `${s.days} ${s.days === 1 ? "ден" : "дни"} до ДВ` : "ДВ предстои"}
-                      </span>{" "}
-                      {s.veto && (
-                        <span className="rounded-full bg-rose-50 dark:bg-rose-950 px-2 py-0.5 font-semibold text-rose-700 dark:text-rose-300">
-                          🔴 вето
-                        </span>
-                      )}
-                    </p>
-                  );
-                })()}
-              </Link>
+              <AmendmentCard a={a} assembly={asm} className="mt-1" />
               {i === 0 && (
                 <p className="mt-2 inline-block rounded-full bg-emerald-50 dark:bg-emerald-950 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
                   ● действаща версия

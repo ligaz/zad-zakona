@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Amendment, Assembly } from "@/lib/types";
 import { CoalitionDots } from "./CoalitionDots";
+import { pathSummary } from "./LegislativePath";
 
 /** Re-export за съвместимост — каноничното място е components/Filters.tsx. */
 export { FilterChip } from "./Filters";
@@ -154,5 +155,64 @@ export function PartyBreakdown({ amendment }: { amendment: Amendment }) {
       })}
       <p className="text-[11px] text-zinc-400 dark:text-zinc-500">Дължината е пропорционална на гласовете на групата (най-голямата е пълна); формат: за / против / въздържали се{amendment.votesVerified === false || amendment.votesVerified === "partial" ? " · разпределението е частично и предстои сверка" : ""}</p>
     </div>
+  );
+}
+
+/**
+ * Карта на изменение — както в историята на закона (/zakoni/[id]). Ползва се и
+ * като изскачащо каре при hover върху баджа в пълния текст (/zakoni/[id]/tekst).
+ */
+export function AmendmentCard({
+  a,
+  assembly,
+  className = "",
+}: {
+  a: Amendment;
+  assembly: Assembly;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={`/promeni/${a.id}`}
+      className={`block rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 transition hover:border-accent hover:shadow-sm sm:p-5 ${className}`}
+    >
+      <h2 className="break-words text-lg font-bold leading-snug">{a.shortTitle}</h2>
+      <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{a.summary}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <ContextBadge assembly={assembly} />
+        <span className="inline-flex items-center rounded-full bg-zinc-100 dark:bg-zinc-700 px-2.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300">
+          Вносител: {a.vnositel}
+        </span>
+      </div>
+      <div className="mt-3 max-w-lg">
+        {a.votes ? (
+          <VoteBar votes={a.votes} compact />
+        ) : (
+          <p className="text-xs text-zinc-400 dark:text-zinc-500 dark:text-zinc-400">Гласуването се добавя.</p>
+        )}
+      </div>
+      <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-500 dark:text-zinc-400">
+        {(a.changedMembers ?? []).length > 0
+          ? `${a.changedMembers!.length} засегнати члена`
+          : `${a.changes.length} променени члена`}
+        {a.votes ? ` · ${a.votes.za} за / ${a.votes.protiv} против` : ""}
+        {" →"}
+      </p>
+      {(() => {
+        const s = pathSummary(a);
+        return (
+          <p className="mt-1.5 text-xs">
+            <span className="rounded-full bg-zinc-100 dark:bg-zinc-700 px-2 py-0.5 font-medium text-zinc-600 dark:text-zinc-300">
+              ⏱ {s.days !== null ? `${s.days} ${s.days === 1 ? "ден" : "дни"} до ДВ` : "ДВ предстои"}
+            </span>{" "}
+            {s.veto && (
+              <span className="rounded-full bg-rose-50 dark:bg-rose-950 px-2 py-0.5 font-semibold text-rose-700 dark:text-rose-300">
+                🔴 вето
+              </span>
+            )}
+          </p>
+        );
+      })()}
+    </Link>
   );
 }
